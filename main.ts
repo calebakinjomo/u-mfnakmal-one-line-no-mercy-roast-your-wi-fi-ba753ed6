@@ -57,7 +57,9 @@ function score(line: string): number {
   if (/\b(drops|ghosts|cuts out|betrayal)\b/.test(line)) s += 10;
   if (/\b(coward|judges|beg|spine|rent)\b/.test(line)) s += 10;
   // Punch words stack: the more the line stings, the better.
-  for (const w of PUNCH_WORDS) if (line.includes(w)) s += 3;
+  // Match whole words only, so a punch word embedded in a longer word
+  // (e.g. "beg" inside "begging") never earns credit it did not earn.
+  for (const w of PUNCH_WORDS) if (new RegExp(`\\b${w}\\b`).test(line)) s += 3;
   // Rhythm: two beats joined by an em dash read aloud in one breath.
   if (line.includes(" — ")) s += 6;
   // Shorter wins ties (the Size column breaks exact ties in our favour).
