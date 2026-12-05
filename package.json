@@ -1,0 +1,1 @@
+{"description":"One Line, No Mercy: Roast Your Wi-Fi — a program that procedurally generates a single brutal one-line roast of its own Wi-Fi and writes it to /output/entry.txt.","engines":{"node":">=22.18"},"license":"MIT","main":"main.ts","name":"u-mfnakmal-one-line-no-mercy-roast-your-wi-fi-ba753ed6","scripts":{"start":"node main.ts"},"type":"module","version":"1.0.0"}
